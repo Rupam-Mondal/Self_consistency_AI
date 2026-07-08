@@ -2,6 +2,7 @@
 import { GroqAIService } from "../Tools/Groq.js";
 import { GoogleAIService } from "../Tools/Gemini.js";
 import { OpenAIService } from "../Tools/OpenAi.js";
+import { mainAnalysis } from "../Tools/Wrapper.js";
 
 
 export async function AnalyseService(question){
@@ -15,7 +16,9 @@ export async function AnalyseService(question){
             GroqAIOutput
         }
 
-        return Object;
+        const mainResponse = await mainAnalysis(Object);
+
+        return {...Object , mainResponse};
     } catch (error) {
         console.log(error)
         throw error;
